@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epub-xteink"
+version = "0.1.0"
+description = "Convert Markdown and PDF files into clean EPUB books for the XTEink X3 e-reader."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pypandoc-binary>=1.13",
+    "pdf2epub3>=1.1",
+]
+
+[project.optional-dependencies]
+ocr = ["pdf2epub3[ocr]>=1.1"]
+
+[project.scripts]
+epub-xteink = "epub_xteink.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+epub_xteink = ["xteink.css"]
