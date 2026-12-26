@@ -46,7 +46,7 @@ def _resolve_output(source: Path, output: str | os.PathLike[str] | None) -> Path
 
 
 def _title_from_name(source: Path) -> str:
-    return re.sub(r"[-_]+ ", " ", source.stem).strip() or source.stem
+    return re.sub(r"[-_]+", " ", source.stem).strip() or source.stem
 
 
 def _front_matter(source: Path) -> str:
