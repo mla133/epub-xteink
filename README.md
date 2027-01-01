@@ -6,23 +6,41 @@ Convert Markdown and PDF files into clean, reflowable EPUB books for the **XTEin
 - **PDF → EPUB 3** with pdf2epub3: text, images, footnotes and an outline-based table of contents.
 - **X3 styles** built in: one column, large serif text, hard borders and no colours, for the 3.7 inch monochrome screen (528 × 792 px).
 
-## Install
+## Run from the clone (no package install)
 
 Python 3.10 or newer.
+
+```sh
+git clone https://github.com/mla133/epub-xteink.git
+cd epub-xteink
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m epub_xteink examples/sample.md -o sample.epub
+```
+
+On Windows, use `.venv\Scripts\pip` and `.venv\Scripts\python` in place of `.venv/bin/...`.
+
+Run the module from the clone folder, or set `PYTHONPATH` to that folder. The `requirements.txt` file installs the two libraries that do the conversion (Pandoc and pdf2epub3). You do not install this package itself.
+
+For scanned PDF files, install the OCR extra instead:
+
+```sh
+.venv/bin/pip install -r requirements.txt "pdf2epub3[ocr]>=1.1"
+```
+
+## Install as a command
+
+If you want the `epub-xteink` command on your PATH, install the package:
 
 ```sh
 pip install "epub-xteink @ git+https://github.com/mla133/epub-xteink.git"
 ```
 
-For scanned PDF files, add OCR support:
-
-```sh
-pip install "epub-xteink[ocr] @ git+https://github.com/mla133/epub-xteink.git"
-```
-
 Pandoc comes bundled with the `pypandoc-binary` package. You do not need to install it yourself.
 
 ## Use
+
+The examples use the `epub-xteink` command. From the clone, replace `epub-xteink` with `.venv/bin/python -m epub_xteink`.
 
 ```sh
 epub-xteink book.md                       # writes book.epub next to book.md
@@ -76,7 +94,9 @@ print(result.output, result.warnings)
 ## Files
 
 ```
-src/epub_xteink/
+epub_xteink/
+  __init__.py    public Python functions and version
+  __main__.py    entry point for python -m epub_xteink
   cli.py         command line interface
   convert.py     Markdown and PDF conversion
   restyle.py     puts the X3 stylesheet into an EPUB
@@ -84,4 +104,6 @@ src/epub_xteink/
 examples/
   sample.md      small Markdown book
   sample.pdf     small PDF book
+requirements.txt libraries needed to run from the clone
+pyproject.toml   package data for pip install
 ```
