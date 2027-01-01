@@ -1,0 +1,2 @@
+pypandoc-binary>=1.13
+pdf2epub3>=1.1
